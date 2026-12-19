@@ -1,0 +1,83 @@
+{
+  "name": "@vertiice/wflow",
+  "version": "0.1.0",
+  "description": "SDK oficial do wflow para Node.js e TypeScript (WhatsApp Cloud API oficial — REST, Webhooks e gRPC)",
+  "license": "MIT",
+  "author": "Vertiice",
+  "homepage": "https://wflow.vertiice.com",
+  "keywords": [
+    "wflow",
+    "vertiice",
+    "whatsapp",
+    "whatsapp-cloud-api",
+    "sdk",
+    "webhooks",
+    "grpc"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./grpc": {
+      "types": "./dist/grpc.d.ts",
+      "import": "./dist/grpc.js",
+      "require": "./dist/grpc.cjs"
+    }
+  },
+  "files": [
+    "dist/*.js",
+    "dist/*.cjs",
+    "dist/*.d.ts",
+    "dist/*.d.cts",
+    "proto/wflow_service.proto",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "generate:types": "openapi-typescript ../contract/wflow-openapi.json -o src/generated/openapi.ts",
+    "copy:proto": "node scripts/copy-proto.mjs",
+    "typecheck": "tsc --noEmit",
+    "build": "npm run copy:proto && tsup && npm run typecheck",
+    "test": "vitest run"
+  },
+  "peerDependencies": {
+    "@grpc/grpc-js": "^1.12.2",
+    "@grpc/proto-loader": "^0.7.13"
+  },
+  "peerDependenciesMeta": {
+    "@grpc/grpc-js": {
+      "optional": true
+    },
+    "@grpc/proto-loader": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@grpc/grpc-js": "1.12.2",
+    "@grpc/proto-loader": "0.7.13",
+    "@types/node": "18.19.64",
+    "openapi-typescript": "7.4.4",
+    "tsup": "8.3.5",
+    "typescript": "5.6.3",
+    "vitest": "2.1.8"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vertiicee/wflow-sdks.git",
+    "directory": "node"
+  },
+  "bugs": {
+    "url": "https://github.com/vertiicee/wflow-sdks/issues"
+  }
+}

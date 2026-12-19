@@ -1,0 +1,12 @@
+node_modules/
+.venv/
+__pycache__/
+*.egg-info/
+target/
+vendor/
+composer.lock
+.phpunit.cache/
+.pytest_cache/
+.agents/handoff/logs/
+dist/
+.agents/

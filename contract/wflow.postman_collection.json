@@ -1,0 +1,2443 @@
+{
+  "info": {
+    "name": "wflow API",
+    "description": "API pública do wflow (WhatsApp Cloud API oficial). Autentique com uma API key criada em Desenvolvedores › Chaves de API: `Authorization: Bearer wf_…`. Cada operação lista o escopo exigido. Erros seguem RFC 9457 (Problem Details) com `code` e `traceId`.\n\nDefina `apiKey` no ambiente \"wflow\".",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{apiKey}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://wflow.vertiice.com"
+    }
+  ],
+  "item": [
+    {
+      "name": "Mensagens",
+      "item": [
+        {
+          "name": "Listar conversas",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/conversations",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "conversations"
+              ],
+              "query": [
+                {
+                  "key": "before",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                },
+                {
+                  "key": "q",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                },
+                {
+                  "key": "businessPhoneId",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                },
+                {
+                  "key": "limit",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                }
+              ]
+            },
+            "description": "Mais recentes primeiro. Use nextCursor como 'before' para a próxima página.\n\nEscopo da API key: `messages:read`."
+          }
+        },
+        {
+          "name": "Histórico de uma conversa",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/conversations/:phone/messages",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "conversations",
+                ":phone",
+                "messages"
+              ],
+              "variable": [
+                {
+                  "key": "phone",
+                  "value": "",
+                  "description": ""
+                }
+              ],
+              "query": [
+                {
+                  "key": "before",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                },
+                {
+                  "key": "businessPhoneId",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                },
+                {
+                  "key": "limit",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                }
+              ]
+            },
+            "description": "Mensagens da mais nova para a mais antiga. Use nextCursor como 'before' para carregar as anteriores (rolando para cima).\n\nEscopo da API key: `messages:read`."
+          }
+        },
+        {
+          "name": "Histórico de Mensagens",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/messages/logs",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "messages",
+                "logs"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                },
+                {
+                  "key": "size",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                },
+                {
+                  "key": "campaignId",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                },
+                {
+                  "key": "phone",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                }
+              ]
+            },
+            "description": "Lista as mensagens enviadas e recebidas com seus status de entrega em tempo real.\n\nEscopo da API key: `messages:read`."
+          }
+        },
+        {
+          "name": "Enviar Mensagem Simplificada",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/messages/send",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "messages",
+                "send"
+              ]
+            },
+            "description": "Envia mensagem de texto, mídia, botões de resposta rápida ou template de forma amigável.\n\nEscopo da API key: `messages:write`.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"to\": \"5511999998888\",\n  \"text\": \"Olá! Mensagem enviada pelo wflow.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Listar Agendamentos",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/schedules",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "schedules"
+              ]
+            },
+            "description": "Lista todas as mensagens agendadas e seus status de execução.\n\nEscopo da API key: `messages:read`."
+          }
+        },
+        {
+          "name": "Criar Agendamento",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/schedules",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "schedules"
+              ]
+            },
+            "description": "Agenda uma mensagem para ser enviada automaticamente em data e hora futura.\n\nEscopo da API key: `messages:write`.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": {\n    \"to\": \"texto\",\n    \"text\": \"texto\",\n    \"previewUrl\": true,\n    \"media\": {\n      \"type\": \"TEXT\",\n      \"url\": \"texto\",\n      \"caption\": \"texto\",\n      \"filename\": \"texto\"\n    },\n    \"attachments\": [\n      {\n        \"mediaId\": null,\n        \"url\": null,\n        \"kind\": null,\n        \"caption\": null,\n        \"fileName\": null\n      }\n    ],\n    \"buttons\": [\n      {\n        \"id\": null,\n        \"title\": null\n      }\n    ]\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Cancelar Agendamento",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/schedules/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "schedules",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": ""
+                }
+              ]
+            },
+            "description": "Cancela um agendamento pendente.\n\nEscopo da API key: `messages:write`."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Mídia",
+      "item": [
+        {
+          "name": "Listar mídias prontas do tenant",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/media",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "media"
+              ],
+              "query": [
+                {
+                  "key": "kind",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                },
+                {
+                  "key": "page",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                },
+                {
+                  "key": "size",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                }
+              ]
+            },
+            "description": "Retorna página de mídias READY ordenadas da mais recente para a mais antiga.\n\nEscopo da API key: `messages:read | messages:write`."
+          }
+        },
+        {
+          "name": "Política de tipos e limites de mídia",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/media/policy",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "media",
+                "policy"
+              ]
+            },
+            "description": "Retorna tipos MIME e tamanhos máximos aceitos pela WhatsApp Cloud API.\n\nEscopo da API key: `messages:read | messages:write`."
+          }
+        },
+        {
+          "name": "Iniciar upload de mídia",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/media/uploads",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "media",
+                "uploads"
+              ]
+            },
+            "description": "Valida tipo/tamanho e emite URL PUT pré-assinada no S3/RustFS.\n\nEscopo da API key: `messages:write`.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fileName\": \"texto\",\n  \"mimeType\": \"texto\",\n  \"sizeBytes\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Remover mídia",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/media/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "media",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": ""
+                }
+              ]
+            },
+            "description": "Apaga o objeto no S3 e o registro da biblioteca do tenant.\n\nEscopo da API key: `messages:write`."
+          }
+        },
+        {
+          "name": "Concluir upload de mídia",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/media/:id/complete",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "media",
+                ":id",
+                "complete"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": ""
+                }
+              ]
+            },
+            "description": "Valida tamanho, Content-Type e assinatura binária no S3 e libera o arquivo para envio.\n\nEscopo da API key: `messages:write`."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Modelos rápidos",
+      "item": [
+        {
+          "name": "Listar modelos rápidos",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/message-presets",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "message-presets"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                },
+                {
+                  "key": "kind",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                },
+                {
+                  "key": "tag",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                },
+                {
+                  "key": "page",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                },
+                {
+                  "key": "size",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                }
+              ]
+            },
+            "description": "Retorna página de modelos do tenant corrente ordenados pelos mais recentes.\n\nEscopo da API key: `messages:read`."
+          }
+        },
+        {
+          "name": "Criar modelo rápido",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/message-presets",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "message-presets"
+              ]
+            },
+            "description": "Cria um modelo reutilizável de mensagem no tenant corrente (nome único case-insensitive).\n\nEscopo da API key: `messages:write`.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"kind\": \"TEXT\",\n  \"name\": \"texto\",\n  \"payload\": {\n    \"text\": \"texto\",\n    \"previewUrl\": true,\n    \"media\": {\n      \"type\": \"TEXT\",\n      \"url\": \"texto\",\n      \"caption\": \"texto\",\n      \"filename\": \"texto\"\n    },\n    \"attachments\": [\n      {\n        \"mediaId\": null,\n        \"url\": null,\n        \"kind\": null,\n        \"caption\": null,\n        \"fileName\": null\n      }\n    ],\n    \"buttons\": [\n      {\n        \"id\": null,\n        \"title\": null\n      }\n    ],\n    \"listMenu\": {\n      \"title\": \"texto\",\n      \"buttonText\": \"texto\",\n      \"bodyText\": \"texto\",\n      \"sections\": []\n    }\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Detalhar modelo rápido",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/message-presets/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "message-presets",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": ""
+                }
+              ]
+            },
+            "description": "Escopo da API key: `messages:read`."
+          }
+        },
+        {
+          "name": "Editar modelo rápido",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/message-presets/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "message-presets",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": ""
+                }
+              ]
+            },
+            "description": "Escopo da API key: `messages:write`.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"kind\": \"TEXT\",\n  \"name\": \"texto\",\n  \"payload\": {\n    \"text\": \"texto\",\n    \"previewUrl\": true,\n    \"media\": {\n      \"type\": \"TEXT\",\n      \"url\": \"texto\",\n      \"caption\": \"texto\",\n      \"filename\": \"texto\"\n    },\n    \"attachments\": [\n      {\n        \"mediaId\": null,\n        \"url\": null,\n        \"kind\": null,\n        \"caption\": null,\n        \"fileName\": null\n      }\n    ],\n    \"buttons\": [\n      {\n        \"id\": null,\n        \"title\": null\n      }\n    ],\n    \"listMenu\": {\n      \"title\": \"texto\",\n      \"buttonText\": \"texto\",\n      \"bodyText\": \"texto\",\n      \"sections\": []\n    }\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Remover modelo rápido",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/message-presets/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "message-presets",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": ""
+                }
+              ]
+            },
+            "description": "Escopo da API key: `messages:write`."
+          }
+        },
+        {
+          "name": "Duplicar modelo rápido",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/message-presets/:id/duplicate",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "message-presets",
+                ":id",
+                "duplicate"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": ""
+                }
+              ]
+            },
+            "description": "Cria uma cópia do modelo com o sufixo '(cópia)' (ou numérico se já existir).\n\nEscopo da API key: `messages:write`."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Contatos",
+      "item": [
+        {
+          "name": "Listar Contatos",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/contacts",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "contacts"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                },
+                {
+                  "key": "size",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                },
+                {
+                  "key": "query",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                }
+              ]
+            },
+            "description": "Lista contatos paginados com filtro por nome ou telefone.\n\nEscopo da API key: `contacts:read`."
+          }
+        },
+        {
+          "name": "Criar ou Atualizar Contato",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/contacts",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "contacts"
+              ]
+            },
+            "description": "Salva um contato com nome, telefone, e-mail e tags.\n\nEscopo da API key: `contacts:write`.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"texto\",\n  \"phone\": \"texto\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Exportar Contatos para CSV",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/contacts/export",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "contacts",
+                "export"
+              ]
+            },
+            "description": "Exporta a lista completa de contatos cadastrados para formato CSV.\n\nEscopo da API key: `contacts:export`."
+          }
+        },
+        {
+          "name": "Importar Contatos via CSV",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/contacts/import",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "contacts",
+                "import"
+              ]
+            },
+            "description": "Faz upload de planilha CSV e importa contatos automaticamente detectando colunas de telefone, nome, email e tags.\n\nEscopo da API key: `contacts:write`.",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": []
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Listar Etiquetas/Tags",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/contacts/tags",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "contacts",
+                "tags"
+              ]
+            },
+            "description": "Lista todas as tags e segmentos cadastrados para direcionar campanhas.\n\nEscopo da API key: `contacts:read`."
+          }
+        },
+        {
+          "name": "Excluir Contato",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/contacts/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "contacts",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": ""
+                }
+              ]
+            },
+            "description": "Remove um contato da base.\n\nEscopo da API key: `contacts:write`."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Campanhas",
+      "item": [
+        {
+          "name": "Listar Campanhas",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/campaigns",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "campaigns"
+              ]
+            },
+            "description": "Retorna todas as campanhas criadas com progresso e contadores.\n\nEscopo da API key: `campaigns:read`."
+          }
+        },
+        {
+          "name": "Criar e Iniciar Campanha em Massa",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/campaigns",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "campaigns"
+              ]
+            },
+            "description": "Dispara campanha em massa com controle de vazão anti-bloqueio e personalização de variáveis.\n\nEscopo da API key: `campaigns:write`.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"messageTemplate\": {\n    \"to\": \"texto\",\n    \"text\": \"texto\",\n    \"previewUrl\": true,\n    \"media\": {\n      \"type\": \"TEXT\",\n      \"url\": \"texto\",\n      \"caption\": \"texto\",\n      \"filename\": \"texto\"\n    },\n    \"attachments\": [\n      {\n        \"mediaId\": null,\n        \"url\": null,\n        \"kind\": null,\n        \"caption\": null,\n        \"fileName\": null\n      }\n    ],\n    \"buttons\": [\n      {\n        \"id\": null,\n        \"title\": null\n      }\n    ]\n  },\n  \"name\": \"texto\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Obter Campanha",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/campaigns/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "campaigns",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": ""
+                }
+              ]
+            },
+            "description": "Retorna os detalhes de uma campanha específica.\n\nEscopo da API key: `campaigns:read`."
+          }
+        },
+        {
+          "name": "Cancelar Campanha",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/campaigns/:id/cancel",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "campaigns",
+                ":id",
+                "cancel"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": ""
+                }
+              ]
+            },
+            "description": "Cancela definitivamente o envio dos próximos contatos.\n\nEscopo da API key: `campaigns:write`."
+          }
+        },
+        {
+          "name": "Pausar Campanha",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/campaigns/:id/pause",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "campaigns",
+                ":id",
+                "pause"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": ""
+                }
+              ]
+            },
+            "description": "Pausa o disparo de uma campanha em execução.\n\nEscopo da API key: `campaigns:write`."
+          }
+        },
+        {
+          "name": "Retomar Campanha",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/campaigns/:id/resume",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "campaigns",
+                ":id",
+                "resume"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": ""
+                }
+              ]
+            },
+            "description": "Retoma o envio de uma campanha pausada.\n\nEscopo da API key: `campaigns:write`."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Templates",
+      "item": [
+        {
+          "name": "Listar templates sincronizados da Meta",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/channels/meta/templates",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "channels",
+                "meta",
+                "templates"
+              ],
+              "query": [
+                {
+                  "key": "integrationId",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                },
+                {
+                  "key": "status",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                },
+                {
+                  "key": "category",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                },
+                {
+                  "key": "language",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                },
+                {
+                  "key": "query",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                }
+              ]
+            },
+            "description": "Consulta os templates persistidos em message_templates para o tenant corrente.\n\nEscopo da API key: `templates:read | channels:read`."
+          }
+        },
+        {
+          "name": "Disparar sincronização de templates com a Meta",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/channels/meta/templates/sync",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "channels",
+                "meta",
+                "templates",
+                "sync"
+              ],
+              "query": [
+                {
+                  "key": "integrationId",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                }
+              ]
+            },
+            "description": "Enfileira um job assíncrono (meta.templates.sync) por integração ativa do tenant ou para a integração informada.\n\nEscopo da API key: `channels:write`.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"integrationId\": \"00000000-0000-0000-0000-000000000000\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Listar Templates da WABA",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/templates",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "templates"
+              ],
+              "query": [
+                {
+                  "key": "integrationId",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                },
+                {
+                  "key": "status",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                },
+                {
+                  "key": "category",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                },
+                {
+                  "key": "language",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                },
+                {
+                  "key": "query",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                }
+              ]
+            },
+            "description": "Retorna os templates sincronizados em message_templates para o tenant corrente.\n\nEscopo da API key: `templates:read | channels:read`."
+          }
+        },
+        {
+          "name": "Criar Template Oficial na Meta",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/templates",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "templates"
+              ]
+            },
+            "description": "Valida regras da Meta, envia cabeçalho de mídia via Resumable Upload (se houver), cria na WABA e grava o espelho local.\n\nEscopo da API key: `channels:write`.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"integrationId\": \"00000000-0000-0000-0000-000000000000\",\n  \"name\": \"texto\",\n  \"language\": \"texto\",\n  \"category\": \"texto\",\n  \"header\": {\n    \"format\": \"texto\",\n    \"text\": \"texto\",\n    \"example\": \"texto\",\n    \"mediaId\": \"00000000-0000-0000-0000-000000000000\"\n  },\n  \"body\": {\n    \"text\": \"texto\",\n    \"examples\": [\n      \"texto\"\n    ]\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Sincronizar Templates com a Meta",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/templates/sync",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "templates",
+                "sync"
+              ],
+              "query": [
+                {
+                  "key": "integrationId",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                }
+              ]
+            },
+            "description": "Enfileira um job assíncrono (meta.templates.sync) por integração ativa do tenant ou para a integração informada.\n\nEscopo da API key: `channels:write`.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"integrationId\": \"00000000-0000-0000-0000-000000000000\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Detalhar Template da WABA",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/templates/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "templates",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": ""
+                }
+              ]
+            },
+            "description": "Retorna um template oficial do tenant corrente (404 se inexistente ou de outro tenant).\n\nEscopo da API key: `templates:read | channels:read`."
+          }
+        },
+        {
+          "name": "Editar Template Oficial na Meta",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/templates/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "templates",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": ""
+                }
+              ]
+            },
+            "description": "Atualiza components (e categoria se alterada) de um template APPROVED, REJECTED ou PAUSED na Meta.\n\nEscopo da API key: `channels:write`.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"integrationId\": \"00000000-0000-0000-0000-000000000000\",\n  \"name\": \"texto\",\n  \"language\": \"texto\",\n  \"category\": \"texto\",\n  \"header\": {\n    \"format\": \"texto\",\n    \"text\": \"texto\",\n    \"example\": \"texto\",\n    \"mediaId\": \"00000000-0000-0000-0000-000000000000\"\n  },\n  \"body\": {\n    \"text\": \"texto\",\n    \"examples\": [\n      \"texto\"\n    ]\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Excluir Template Oficial na Meta",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/templates/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "templates",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": ""
+                }
+              ]
+            },
+            "description": "Remove o template na Meta e o espelho local; adiciona X-Wflow-Warning se houver campanha ou agendamento ativo usando-o.\n\nEscopo da API key: `channels:write`."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Canais",
+      "item": [
+        {
+          "name": "Listar integrações Meta do tenant",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/channels/meta/integrations",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "channels",
+                "meta",
+                "integrations"
+              ]
+            },
+            "description": "Retorna as integrações Embedded Signup e manuais do tenant corrente (sem segredos).\n\nEscopo da API key: `channels:read`."
+          }
+        },
+        {
+          "name": "Conectar canal Meta no modo manual avançado",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/channels/meta/manual",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "channels",
+                "meta",
+                "manual"
+              ]
+            },
+            "description": "Valida accessToken (via debug_token com appId|appSecret do cliente) e comprova posse do phoneNumberId na Meta Graph API antes de ativar. Persiste accessToken, appSecret e webhookVerifyToken cifrados em repouso (AES-256-GCM) e retorna a URL exclusiva de callback /webhooks/meta/{webhookPublicId} junto com o verify token para configuração no app Meta.\n\nEscopo da API key: `channels:write`.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"accessToken\": \"texto\",\n  \"appId\": \"112233445566\",\n  \"appSecret\": \"texto\",\n  \"phoneNumberId\": \"334455667788\",\n  \"wabaId\": \"223344556677\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Listar números de WhatsApp do tenant",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/channels/meta/phone-numbers",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "channels",
+                "meta",
+                "phone-numbers"
+              ],
+              "query": [
+                {
+                  "key": "integrationId",
+                  "value": "",
+                  "disabled": true,
+                  "description": "UUID opcional da integração Meta"
+                }
+              ]
+            },
+            "description": "Lista os números conectados do tenant corrente (opcionalmente filtrados por integrationId), sem PIN.\n\nEscopo da API key: `channels:read | accounts:read`."
+          }
+        },
+        {
+          "name": "Iniciar sessão de Embedded Signup",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/channels/meta/signup-sessions",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "channels",
+                "meta",
+                "signup-sessions"
+              ]
+            },
+            "description": "Cria uma sessão temporária (TTL 10 min, uso único) vinculada ao tenant e ao usuário autenticado, retornando appId, configId, state assinado por HMAC-SHA256 e graphVersion.\n\nEscopo da API key: `channels:write`."
+          }
+        },
+        {
+          "name": "Concluir sessão de Embedded Signup",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/channels/meta/signup-sessions/:state/complete",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "channels",
+                "meta",
+                "signup-sessions",
+                ":state",
+                "complete"
+              ],
+              "variable": [
+                {
+                  "key": "state",
+                  "value": "",
+                  "description": "Token state assinado emitido na criação da sessão"
+                }
+              ]
+            },
+            "description": "Executa de forma idempotente e retomável os 6 passos de conclusão: 1) troca code→token; 2) debug_token (escopos e expiração); 3) subscribed_apps; 4) register com PIN 2FA gerado e cifrado (pulado em coexistência); 5) leitura do número e sync de templates; 6) publicação do evento channel.connected na fila de jobs. Reexecutar após falha retoma do passo pendente; repetir após sucesso devolve o mesmo resultado.\n\nEscopo da API key: `channels:write`.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"texto\",\n  \"phoneNumberId\": \"334455667788\",\n  \"wabaId\": \"223344556677\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Registrar evento diagnóstico do FB SDK",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/channels/meta/signup-sessions/:state/events",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "channels",
+                "meta",
+                "signup-sessions",
+                ":state",
+                "events"
+              ],
+              "variable": [
+                {
+                  "key": "state",
+                  "value": "",
+                  "description": "Token state assinado emitido na criação da sessão"
+                }
+              ]
+            },
+            "description": "Registra cancelamento, erro ou etapa reportada pelo evento WA_EMBEDDED_SIGNUP do Facebook JS SDK para diagnóstico. Eventos do tipo CANCEL encerram a sessão impedindo uso posterior.\n\nEscopo da API key: `channels:write`.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"step\": \"texto\",\n  \"type\": \"CANCEL\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Resumo do estado dos canais",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/channels/meta/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "channels",
+                "meta",
+                "status"
+              ]
+            },
+            "description": "Indica se o tenant consegue enviar agora (número padrão roteável em integração ativa), quais integrações exigem reconexão (NEEDS_REAUTH) e lista integrações e números (sem segredos). overall: NOT_CONNECTED, CONNECTED, DEGRADED, NEEDS_REAUTH ou DISCONNECTED.\n\nEscopo da API key: `channels:read`."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Webhooks",
+      "item": [
+        {
+          "name": "Reenviar entrega com falha (dead-letter)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/webhooks/deliveries/:id/redeliver",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "webhooks",
+                "deliveries",
+                ":id",
+                "redeliver"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": ""
+                }
+              ]
+            },
+            "description": "Escopo da API key: `events:write`."
+          }
+        },
+        {
+          "name": "Listar endpoints de webhook outbound (sem segredo)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/webhooks/endpoints",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "webhooks",
+                "endpoints"
+              ]
+            },
+            "description": "Escopo da API key: `events:read`."
+          }
+        },
+        {
+          "name": "Cadastrar endpoint",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/webhooks/endpoints",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "webhooks",
+                "endpoints"
+              ]
+            },
+            "description": "Gera o segredo de assinatura e o devolve UMA vez. Eventos: message.received, message.status, channel.connected. URL https (http só em desenvolvimento), sem rede interna.\n\nEscopo da API key: `events:write`.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"events\": [\n    \"texto\"\n  ],\n  \"url\": \"https://crm.exemplo.com.br/webhooks/wflow\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Alterar URL, descrição, eventos ou ativar/desativar",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/webhooks/endpoints/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "webhooks",
+                "endpoints",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": ""
+                }
+              ]
+            },
+            "description": "Escopo da API key: `events:write`.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"url\": \"texto\",\n  \"description\": \"texto\",\n  \"events\": [\n    \"texto\"\n  ],\n  \"active\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Remover endpoint (e o histórico de entregas dele)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/webhooks/endpoints/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "webhooks",
+                "endpoints",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": ""
+                }
+              ]
+            },
+            "description": "Escopo da API key: `events:write`."
+          }
+        },
+        {
+          "name": "Últimas 50 entregas do endpoint",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/webhooks/endpoints/:id/deliveries",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "webhooks",
+                "endpoints",
+                ":id",
+                "deliveries"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": ""
+                }
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "",
+                  "disabled": true,
+                  "description": ""
+                }
+              ]
+            },
+            "description": "status: PENDING, DELIVERED, FAILED ou DEAD.\n\nEscopo da API key: `events:read`."
+          }
+        },
+        {
+          "name": "Rotacionar o segredo",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/webhooks/endpoints/:id/rotate-secret",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "webhooks",
+                "endpoints",
+                ":id",
+                "rotate-secret"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": ""
+                }
+              ]
+            },
+            "description": "O segredo anterior deixa de valer imediatamente.\n\nEscopo da API key: `events:write`."
+          }
+        },
+        {
+          "name": "Enviar evento de teste (webhook.test)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/webhooks/endpoints/:id/test",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "webhooks",
+                "endpoints",
+                ":id",
+                "test"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": ""
+                }
+              ]
+            },
+            "description": "Escopo da API key: `events:write`."
+          }
+        },
+        {
+          "name": "Listar Eventos Recebidos",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/webhooks/events",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "webhooks",
+                "events"
+              ]
+            },
+            "description": "Últimos 100 recibos de webhook do tenant autenticado. Papéis OWNER, ADMIN, DEVELOPER ou API key com webhooks:read.\n\nEscopo da API key: `webhooks:read`."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Fluxos",
+      "item": [
+        {
+          "name": "Catálogo de Gatilhos, Blocos e Limites",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/orchestrator/catalog",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "orchestrator",
+                "catalog"
+              ]
+            },
+            "description": "Descreve gatilhos suportados pelo motor, blocos disponíveis com seus campos e limites reais do orquestrador.\n\nEscopo da API key: `orchestrator:read`."
+          }
+        },
+        {
+          "name": "Listar Endpoints Customizados de Webhook",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/orchestrator/endpoints",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "orchestrator",
+                "endpoints"
+              ]
+            },
+            "description": "Lista as URLs públicas de ingestão do tenant.\n\nEscopo da API key: `webhooks:read`."
+          }
+        },
+        {
+          "name": "Criar Endpoint de Webhook",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/orchestrator/endpoints",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "orchestrator",
+                "endpoints"
+              ]
+            },
+            "description": "Cria/atualiza um endpoint; a URL pública é /api/v1/orchestrator/hooks/{publicId}. O segredo HMAC é gerado pelo servidor e volta em `secret` só na resposta que o cria ou rotaciona (rotateSecret=true).\n\nEscopo da API key: `webhooks:write`.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": 1,\n  \"name\": \"texto\",\n  \"endpointSlug\": \"texto\",\n  \"description\": \"texto\",\n  \"active\": true,\n  \"rotateSecret\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Excluir Endpoint",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/orchestrator/endpoints/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "orchestrator",
+                "endpoints",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": ""
+                }
+              ]
+            },
+            "description": "Remove um endpoint do tenant.\n\nEscopo da API key: `webhooks:write`."
+          }
+        },
+        {
+          "name": "Histórico de Execuções dos Fluxos",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/orchestrator/executions",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "orchestrator",
+                "executions"
+              ]
+            },
+            "description": "Execuções recentes do tenant.\n\nEscopo da API key: `orchestrator:read`."
+          }
+        },
+        {
+          "name": "Modelos Prontos de Fluxos",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/orchestrator/recipes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "orchestrator",
+                "recipes"
+              ]
+            },
+            "description": "Retorna modelos prontos de fluxos v2 válidos para carregar diretamente no construtor visual.\n\nEscopo da API key: `orchestrator:read`."
+          }
+        },
+        {
+          "name": "Listar Fluxos de Automação",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/orchestrator/workflows",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "orchestrator",
+                "workflows"
+              ]
+            },
+            "description": "Retorna os workflows do tenant.\n\nEscopo da API key: `orchestrator:read`."
+          }
+        },
+        {
+          "name": "Criar ou Atualizar Fluxo",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/orchestrator/workflows",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "orchestrator",
+                "workflows"
+              ]
+            },
+            "description": "Sem id cria; com id atualiza um workflow do tenant (404 caso contrário). Inválido responde 400 code=invalid_workflow com stepErrors.\n\nEscopo da API key: `orchestrator:write`.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": 1,\n  \"name\": \"texto\",\n  \"description\": \"texto\",\n  \"active\": true,\n  \"phoneNumberId\": \"00000000-0000-0000-0000-000000000000\",\n  \"triggerType\": \"texto\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Simular Fluxo a Seco",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/orchestrator/workflows/test",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "orchestrator",
+                "workflows",
+                "test"
+              ]
+            },
+            "description": "Simula a execução de um fluxo sobre um payload de exemplo sem efeitos externos (sem envios, sem HTTP, sem alterar contatos nem aguardar DELAY).\n\nEscopo da API key: `orchestrator:write`.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"workflow\": {\n    \"id\": 1,\n    \"name\": \"texto\",\n    \"description\": \"texto\",\n    \"active\": true,\n    \"phoneNumberId\": \"00000000-0000-0000-0000-000000000000\",\n    \"triggerType\": \"texto\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Validar Fluxo sem Salvar",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/orchestrator/workflows/validate",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "orchestrator",
+                "workflows",
+                "validate"
+              ]
+            },
+            "description": "Valida estrutura v1/v2, limites, allowlist e referências do tenant apontando passo (stepId) e campo (field).\n\nEscopo da API key: `orchestrator:read | orchestrator:write`.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": 1,\n  \"name\": \"texto\",\n  \"description\": \"texto\",\n  \"active\": true,\n  \"phoneNumberId\": \"00000000-0000-0000-0000-000000000000\",\n  \"triggerType\": \"texto\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Excluir Fluxo",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/orchestrator/workflows/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "orchestrator",
+                "workflows",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": ""
+                }
+              ]
+            },
+            "description": "Remove um workflow do tenant (e suas execuções).\n\nEscopo da API key: `orchestrator:write`."
+          }
+        },
+        {
+          "name": "Ativar/Desativar Fluxo",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/orchestrator/workflows/:id/toggle",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "orchestrator",
+                "workflows",
+                ":id",
+                "toggle"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": ""
+                }
+              ]
+            },
+            "description": "Alterna o status ativo do fluxo.\n\nEscopo da API key: `orchestrator:write`."
+          }
+        }
+      ]
+    }
+  ]
+}

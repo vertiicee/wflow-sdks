@@ -1,0 +1,6 @@
+# JitPack constrói o SDK Java direto do GitHub a cada tag (ex.: v0.1.0).
+# Dependência: com.github.vertiicee.wflow-sdks:wflow-sdk:v0.1.0 (REST) e :wflow-grpc:v0.1.0 (gRPC).
+jdk:
+  - openjdk17
+install:
+  - cd java && mvn -B -ntp -DskipTests install

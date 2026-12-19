@@ -1,0 +1,445 @@
+syntax = "proto3";
+
+package wflow.v1;
+
+option java_multiple_files = true;
+option java_package = "com.vertiice.wflow.proto.v1";
+option java_outer_classname = "WhatsAppProto";
+
+// Main high-level service for interacting with WhatsApp Business Cloud API
+service WhatsAppService {
+  // Send a simple or rich message immediately (human-friendly)
+  rpc SendMessage(SendMessageRequest) returns (SendMessageResponse);
+
+  // Schedule a message for future delivery
+  rpc ScheduleMessage(ScheduleMessageRequest) returns (ScheduleResponse);
+
+  // Launch a mass broadcast campaign with throttling & personalization
+  rpc LaunchCampaign(LaunchCampaignRequest) returns (LaunchCampaignResponse);
+
+  // Query status of a mass dispatch campaign
+  rpc GetCampaignStatus(CampaignIdRequest) returns (CampaignStatusResponse);
+
+  // Real-time server-side streaming of campaign progress
+  rpc StreamCampaignProgress(CampaignIdRequest) returns (stream CampaignProgressUpdate);
+
+  // Lightweight health check
+  rpc CheckHealth(HealthCheckRequest) returns (HealthCheckResponse);
+}
+
+// Unified, human-friendly message request
+message SendMessageRequest {
+  string to = 1;                         // Recipient phone number in E.164 (e.g. +5511999998888)
+  string text = 2;                       // Text message body (supports markdown formatting)
+  bool preview_url = 3;                  // Whether to enable link preview
+
+  // Optional media attachment
+  MediaPayload media = 4;
+
+  // Optional interactive quick reply buttons (up to 3 buttons)
+  repeated QuickReplyButton buttons = 5;
+
+  // Optional interactive list selection menu
+  ListMenuPayload list_menu = 6;
+
+  // Optional official Meta approved template
+  TemplatePayload template = 7;
+
+  // Optional custom metadata / correlation ID
+  string custom_id = 8;
+
+  // Deprecated: replaced by phone_number_id (UUID from phone_numbers).
+  int64 account_id = 9 [deprecated = true];
+
+  // Optional target WhatsApp PhoneNumber UUID (defaults to tenant's default phone number)
+  string phone_number_id = 10;
+}
+
+enum MediaType {
+  MEDIA_TYPE_UNSPECIFIED = 0;
+  IMAGE = 1;
+  DOCUMENT = 2;
+  AUDIO = 3;
+  VIDEO = 4;
+  STICKER = 5;
+}
+
+message MediaPayload {
+  MediaType type = 1;
+  string url = 2;                        // Publicly accessible URL or Meta media ID
+  string caption = 3;                    // Optional caption (for images, videos, documents)
+  string filename = 4;                   // Optional custom filename (for documents)
+}
+
+message QuickReplyButton {
+  string id = 1;                         // Unique payload/callback ID
+  string title = 2;                      // Button label (max 20 chars)
+}
+
+message ListMenuPayload {
+  string title = 1;                      // Header title
+  string button_text = 2;                // CTA button text (e.g. "Ver Opções")
+  string body_text = 3;                  // Main body description
+  repeated ListSection sections = 4;     // List sections
+}
+
+message ListSection {
+  string title = 1;
+  repeated ListRow rows = 2;
+}
+
+message ListRow {
+  string id = 1;
+  string title = 2;
+  string description = 3;
+}
+
+message TemplatePayload {
+  string template_name = 1;              // Approved Meta template name
+  string language_code = 2;              // e.g. "pt_BR", "en_US"
+  repeated TemplateParameter header_params = 3;
+  repeated TemplateParameter body_params = 4;
+  repeated TemplateButtonParameter button_params = 5;
+}
+
+message TemplateParameter {
+  string type = 1;                       // "text", "currency", "date_time", "image", "document"
+  string text_value = 2;
+  string media_url = 3;
+}
+
+message TemplateButtonParameter {
+  int32 index = 1;                       // Button index (0-indexed or 1-indexed)
+  string type = 2;                        // "url" or "quick_reply"
+  string payload = 3;
+}
+
+message SendMessageResponse {
+  bool success = 1;
+  string message_id = 2;                 // WAMID or local tracking ID
+  string status = 3;                     // "SENT", "QUEUED", "DELIVERED", "FAILED"
+  string error_message = 4;
+  int64 timestamp = 5;
+}
+
+message ScheduleMessageRequest {
+  SendMessageRequest message = 1;
+  string scheduled_at = 2;               // ISO-8601 string (e.g. 2026-10-15T18:00:00Z)
+  string campaign_tag = 3;
+}
+
+message ScheduleResponse {
+  bool success = 1;
+  string schedule_id = 2;
+  string scheduled_at = 3;
+  string status = 4;
+}
+
+message LaunchCampaignRequest {
+  string name = 1;                       // Friendly campaign name
+  string target_tag = 2;                 // Contact segment tag (e.g. "leads-vip", "promo-outubro")
+  repeated string explicit_numbers = 3;  // Or list of direct phone numbers
+  SendMessageRequest message_template = 4; // Message with variable placeholders like {{name}}, {{company}}
+  int32 delay_between_messages_ms = 5;   // Rate-limiting delay (e.g. 1500ms)
+  int32 max_messages_per_second = 6;     // Anti-ban throughput limit
+  string scheduled_start = 7;            // Optional scheduled start (empty for immediate)
+  int64 account_id = 8 [deprecated = true]; // Deprecated: replaced by phone_number_id (UUID)
+  string phone_number_id = 9;               // Optional target WhatsApp PhoneNumber UUID
+}
+
+message LaunchCampaignResponse {
+  bool success = 1;
+  string campaign_id = 2;
+  int32 target_contacts_count = 3;
+  string status = 4;                     // "QUEUED", "RUNNING", "SCHEDULED"
+  string message = 5;
+}
+
+message CampaignIdRequest {
+  string campaign_id = 1;
+}
+
+message CampaignStatusResponse {
+  string campaign_id = 1;
+  string name = 2;
+  string status = 3;                     // "QUEUED", "RUNNING", "PAUSED", "COMPLETED", "FAILED"
+  int32 total_contacts = 4;
+  int32 sent_count = 5;
+  int32 delivered_count = 6;
+  int32 read_count = 7;
+  int32 failed_count = 8;
+  float progress_percentage = 9;
+  int64 started_at = 10;
+  int64 completed_at = 11;
+}
+
+message CampaignProgressUpdate {
+  string campaign_id = 1;
+  string status = 2;
+  int32 current_index = 3;
+  int32 total_contacts = 4;
+  string last_recipient = 5;
+  string last_result = 6;
+  float progress_percentage = 7;
+}
+
+message HealthCheckRequest {}
+
+message HealthCheckResponse {
+  string status = 1;                     // "UP"
+  string version = 2;
+  bool meta_api_connected = 3;
+  bool sandbox_mode = 4;
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Canais Meta (Fase 2, E6). Mesmos casos de uso do REST /api/v1/channels/meta/**; tenant sempre da API key.
+// Escopos: channels:read (List*, GetChannelStatus) e channels:write (signup, manual, sync). Erros seguem o
+// mapeamento Problem Details → gRPC: 400 INVALID_ARGUMENT, 403 PERMISSION_DENIED, 404 NOT_FOUND,
+// 409 ALREADY_EXISTS, 422 FAILED_PRECONDITION, 429/503 UNAVAILABLE, 502 UNAVAILABLE, demais INTERNAL.
+// Timestamps são epoch em milissegundos (0 = ausente); UUIDs em texto.
+// ---------------------------------------------------------------------------------------------------------------------
+service ChannelsService {
+  // Inicia uma sessão de Embedded Signup (TTL curto, uso único). O cliente roda FB.login com app_id/config_id.
+  rpc CreateSignupSession(CreateSignupSessionRequest) returns (SignupSessionReply);
+
+  // Conclui a sessão: executa os 6 passos de forma idempotente e retomável (repetir retoma do passo pendente).
+  rpc CompleteSignup(CompleteSignupRequest) returns (CompleteSignupReply);
+
+  // Conecta no modo manual avançado com o app Meta do próprio cliente.
+  rpc ConnectManual(ConnectManualRequest) returns (ConnectManualReply);
+
+  rpc ListIntegrations(ListIntegrationsRequest) returns (ListIntegrationsReply);
+  rpc ListPhoneNumbers(ListPhoneNumbersRequest) returns (ListPhoneNumbersReply);
+  rpc ListTemplates(ListTemplatesRequest) returns (ListTemplatesReply);
+
+  // Enfileira a sincronização de templates (assíncrona) por integração ativa ou para a integração informada.
+  rpc SyncTemplates(SyncTemplatesRequest) returns (SyncTemplatesReply);
+
+  // Resumo: dá para enviar agora? Qual integração precisa de reconexão?
+  rpc GetChannelStatus(GetChannelStatusRequest) returns (ChannelStatusReply);
+}
+
+message CreateSignupSessionRequest {}
+
+message SignupSessionReply {
+  string session_id = 1;
+  string app_id = 2;
+  string config_id = 3;
+  string state = 4;            // passar de volta em CompleteSignup
+  string graph_version = 5;
+  int64 expires_at = 6;
+}
+
+message CompleteSignupRequest {
+  string state = 1;
+  string code = 2;             // code devolvido pelo FB.login (response_type=code)
+  string waba_id = 3;
+  string phone_number_id = 4;  // id do número na Meta
+  string business_id = 5;
+  bool coexistence = 6;        // número já usado no app WhatsApp Business (pula o register)
+}
+
+message SignupStep {
+  string step = 1;
+  string status = 2;           // PENDING, COMPLETED, SKIPPED, FAILED
+  int32 attempts = 3;
+  int64 completed_at = 4;
+  string error_code = 5;
+}
+
+message CompleteSignupReply {
+  string session_id = 1;
+  string status = 2;
+  string integration_id = 3;
+  string integration_status = 4;
+  PhoneNumberInfo phone_number = 5;
+  int32 synced_templates_count = 6;
+  repeated SignupStep steps = 7;
+}
+
+message ConnectManualRequest {
+  string access_token = 1;
+  string waba_id = 2;
+  string phone_number_id = 3;
+  string app_id = 4;
+  string app_secret = 5;
+}
+
+message ConnectManualReply {
+  IntegrationInfo integration = 1;
+  PhoneNumberInfo phone_number = 2;
+  string webhook_callback_url = 3;   // configure no app Meta do cliente
+  string webhook_verify_token = 4;   // devolvido só nesta resposta
+}
+
+message IntegrationInfo {
+  string id = 1;
+  string mode = 2;             // EMBEDDED, MANUAL
+  string status = 3;           // PENDING, ACTIVE, NEEDS_REAUTH, SUSPENDED, DISCONNECTED
+  string business_id = 4;
+  string waba_id = 5;
+  string app_id = 6;
+  string token_type = 7;
+  int64 token_expires_at = 8;
+  string webhook_callback_url = 9;
+  int32 phone_number_count = 10;
+  int64 created_at = 11;
+}
+
+message PhoneNumberInfo {
+  string id = 1;               // UUID usado em SendMessageRequest.phone_number_id
+  string integration_id = 2;
+  string integration_status = 3;
+  string meta_phone_number_id = 4;
+  string display_phone_number = 5;
+  string verified_name = 6;
+  string quality_rating = 7;
+  string messaging_limit_tier = 8;
+  string status = 9;
+  bool coexistence = 10;
+  bool is_default = 11;
+}
+
+message TemplateInfo {
+  string id = 1;
+  string integration_id = 2;
+  string name = 3;
+  string language = 4;
+  string category = 5;
+  string status = 6;
+  string header = 7;
+  string body = 8;
+  repeated string sample_params = 9;
+  repeated string buttons = 10;
+  string rejected_reason = 11;
+  int64 last_synced_at = 12;
+}
+
+message ListIntegrationsRequest {}
+message ListIntegrationsReply {
+  repeated IntegrationInfo integrations = 1;
+}
+
+message ListPhoneNumbersRequest {
+  string integration_id = 1;   // opcional
+}
+message ListPhoneNumbersReply {
+  repeated PhoneNumberInfo phone_numbers = 1;
+}
+
+message ListTemplatesRequest {
+  string integration_id = 1;   // filtros opcionais
+  string status = 2;           // APPROVED, PENDING, REJECTED…
+  string category = 3;         // MARKETING, UTILITY, AUTHENTICATION
+  string language = 4;
+  string query = 5;
+}
+message ListTemplatesReply {
+  repeated TemplateInfo templates = 1;
+}
+
+message SyncTemplatesRequest {
+  string integration_id = 1;   // opcional: vazio = todas as integrações ativas
+}
+message SyncTemplatesReply {
+  int32 enqueued_count = 1;
+  repeated string integration_ids = 2;
+}
+
+message GetChannelStatusRequest {}
+message ChannelStatusReply {
+  string overall = 1;          // NOT_CONNECTED, CONNECTED, DEGRADED, NEEDS_REAUTH, DISCONNECTED
+  bool can_send = 2;
+  string default_phone_number_id = 3;
+  repeated string needs_reauth_integration_ids = 4;
+  repeated IntegrationInfo integrations = 5;
+  repeated PhoneNumberInfo phone_numbers = 6;
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Webhooks outbound (Fase 2, E8): o wflow entrega eventos ao sistema do cliente, assinados com X-Wflow-Signature.
+// Escopos: events:read (List*) e events:write (demais; só OWNER/ADMIN concedem). Contrato dos eventos: docs/integracoes/webhooks-outbound.md.
+// ---------------------------------------------------------------------------------------------------------------------
+service WebhooksService {
+  rpc ListWebhookEndpoints(ListWebhookEndpointsRequest) returns (ListWebhookEndpointsReply);
+  // Devolve o segredo de assinatura UMA vez.
+  rpc CreateWebhookEndpoint(CreateWebhookEndpointRequest) returns (WebhookEndpointSecretReply);
+  rpc UpdateWebhookEndpoint(UpdateWebhookEndpointRequest) returns (WebhookEndpoint);
+  rpc DeleteWebhookEndpoint(WebhookEndpointIdRequest) returns (DeleteWebhookEndpointReply);
+  // Novo segredo; o anterior deixa de valer na hora.
+  rpc RotateWebhookSecret(WebhookEndpointIdRequest) returns (WebhookEndpointSecretReply);
+  rpc SendWebhookTest(WebhookEndpointIdRequest) returns (SendWebhookTestReply);
+  rpc ListWebhookDeliveries(ListWebhookDeliveriesRequest) returns (ListWebhookDeliveriesReply);
+  rpc RedeliverWebhook(RedeliverWebhookRequest) returns (WebhookDelivery);
+}
+
+message WebhookEndpoint {
+  string id = 1;
+  string url = 2;
+  string description = 3;
+  repeated string events = 4;   // message.received, message.status, channel.connected
+  bool active = 5;
+  int64 secret_rotated_at = 6;
+  int64 created_at = 7;
+}
+
+message ListWebhookEndpointsRequest {}
+message ListWebhookEndpointsReply {
+  repeated WebhookEndpoint endpoints = 1;
+}
+
+message CreateWebhookEndpointRequest {
+  string url = 1;
+  string description = 2;
+  repeated string events = 3;
+}
+
+message UpdateWebhookEndpointRequest {
+  string id = 1;
+  optional string url = 2;
+  optional string description = 3;
+  repeated string events = 4;   // vazio = não altera
+  optional bool active = 5;
+}
+
+message WebhookEndpointIdRequest {
+  string id = 1;
+}
+
+message WebhookEndpointSecretReply {
+  WebhookEndpoint endpoint = 1;
+  string secret = 2;
+}
+
+message DeleteWebhookEndpointReply {}
+
+message SendWebhookTestReply {
+  string event_id = 1;
+}
+
+message WebhookDelivery {
+  string id = 1;                // X-Wflow-Delivery
+  string endpoint_id = 2;
+  string event_id = 3;
+  string event_type = 4;
+  string status = 5;            // PENDING, DELIVERED, FAILED, DEAD
+  int32 attempts = 6;
+  int32 last_status_code = 7;   // 0 = sem resposta HTTP
+  string last_error = 8;
+  int64 last_attempt_at = 9;
+  int64 delivered_at = 10;
+  int64 created_at = 11;
+}
+
+message ListWebhookDeliveriesRequest {
+  string endpoint_id = 1;
+  string status = 2;            // opcional
+}
+message ListWebhookDeliveriesReply {
+  repeated WebhookDelivery deliveries = 1;
+}
+
+message RedeliverWebhookRequest {
+  string delivery_id = 1;
+}

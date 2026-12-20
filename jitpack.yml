@@ -1,6 +1,7 @@
 # JitPack constrói o SDK Java direto do GitHub a cada tag (ex.: v0.1.0).
 # Dependência: com.github.vertiicee.wflow-sdks:wflow-sdk:v0.1.0 (REST) e :wflow-grpc:v0.1.0 (gRPC).
+# O Maven do JitPack é antigo para os plugins atuais: usa o wrapper (3.9.9) da pasta java/.
 jdk:
   - openjdk17
 install:
-  - cd java && mvn -B -ntp -DskipTests install
+  - cd java && chmod +x mvnw && ./mvnw -B -ntp -DskipTests install
